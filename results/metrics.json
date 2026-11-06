@@ -1,0 +1,111 @@
+{
+  "train_customers": 24000,
+  "test_customers": 6000,
+  "default_rate": 0.2212,
+  "best_params": {
+    "colsample_bytree": 0.6312499015239497,
+    "learning_rate": 0.010374477955901195,
+    "min_child_samples": 111,
+    "n_estimators": 516,
+    "num_leaves": 14,
+    "reg_lambda": 1.3213940413505265,
+    "subsample": 0.9332779646944658,
+    "subsample_freq": 1
+  },
+  "threshold": 0.16,
+  "cost": {
+    "missed_default": 5.0,
+    "needless_review": 1.0
+  },
+  "test": {
+    "lightgbm (tuned)": {
+      "roc_auc": 0.7839595773052752,
+      "pr_auc": 0.5642266572847425,
+      "brier": 0.13393286339492735,
+      "log_loss": 0.4265223329952602,
+      "threshold": 0.16,
+      "flagged_share": 0.458,
+      "recall": 0.7618688771665411,
+      "precision": 0.36790393013100436,
+      "cost_per_customer": 0.5528333333333333,
+      "balance_recall": 0.7173216636747534
+    },
+    "logistic regression": {
+      "roc_auc": 0.7465749061734658,
+      "pr_auc": 0.505011365993219,
+      "brier": 0.14221698707569727,
+      "log_loss": 0.450840029074167,
+      "threshold": 0.16,
+      "flagged_share": 0.3958333333333333,
+      "recall": 0.6729464958553127,
+      "precision": 0.376,
+      "cost_per_customer": 0.6086666666666667
+    },
+    "analyst rule": {
+      "roc_auc": 0.7010096320458191,
+      "pr_auc": 0.4458394228132322,
+      "brier": 0.1427974108120089,
+      "log_loss": 0.4561447275985673,
+      "threshold": 0.18,
+      "flagged_share": 0.22066666666666668,
+      "recall": 0.49736247174076864,
+      "precision": 0.4984894259818731,
+      "cost_per_customer": 0.6665
+    },
+    "review nobody": {
+      "cost_per_customer": 1.1058333333333334
+    }
+  },
+  "calibration": [
+    {
+      "predicted": 0.044208532789836885,
+      "observed": 0.041666666666666664,
+      "customers": 600
+    },
+    {
+      "predicted": 0.06520182003418641,
+      "observed": 0.06833333333333333,
+      "customers": 600
+    },
+    {
+      "predicted": 0.08826611915926008,
+      "observed": 0.07,
+      "customers": 600
+    },
+    {
+      "predicted": 0.11306877509173169,
+      "observed": 0.12166666666666667,
+      "customers": 600
+    },
+    {
+      "predicted": 0.13765440780122265,
+      "observed": 0.155,
+      "customers": 600
+    },
+    {
+      "predicted": 0.16252018292484724,
+      "observed": 0.175,
+      "customers": 600
+    },
+    {
+      "predicted": 0.19862855817502825,
+      "observed": 0.185,
+      "customers": 600
+    },
+    {
+      "predicted": 0.2765203788159517,
+      "observed": 0.25833333333333336,
+      "customers": 600
+    },
+    {
+      "predicted": 0.4287987264538167,
+      "observed": 0.43333333333333335,
+      "customers": 600
+    },
+    {
+      "predicted": 0.7038419751789801,
+      "observed": 0.7033333333333334,
+      "customers": 600
+    }
+  ]
+}
