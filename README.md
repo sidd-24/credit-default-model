@@ -20,11 +20,12 @@ A model that predicts which credit card customers will miss next month's payment
 | Model | ROC AUC | PR AUC | Defaulters caught | Cost per customer |
 |---|---:|---:|---:|---:|
 | Review nobody | – | – | 0 % | 1.106 |
+| Review everyone | – | – | 100 % | 0.779 |
 | Analyst rule (last month's repayment status) | 0.701 | 0.446 | 49.7 % | 0.667 |
 | Logistic regression | 0.747 | 0.505 | 67.3 % | 0.609 |
 | **LightGBM, tuned** | **0.784** | **0.564** | **76.2 %** | **0.553** |
 
-Cost assumes a missed default costs 5 times as much as reviewing a customer who would have paid. The model's cost is 17 % below the analyst rule.
+Cost assumes a missed default costs 5 times as much as reviewing a customer who would have paid. The model's cost is 17 % below the analyst rule and 29 % below reviewing everyone.
 
 ![Expected cost by threshold](docs/cost.png)
 

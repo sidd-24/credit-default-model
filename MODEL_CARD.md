@@ -16,6 +16,7 @@ It is not meant for deciding who gets credit in the first place. It only knows e
   - engineered features: months late, worst delay, credit utilisation, share of each bill paid, months with an unpaid bill;
   - education.
 - **Not used as inputs:** sex and marital status. They are kept only to check performance per group, below.
+- **Age and education are inputs.** Before real use, the bank would have to check whether that is allowed. In the EU, AI systems that assess the creditworthiness of people are high-risk under the AI Act (Annex III).
 
 ## Model
 
@@ -48,16 +49,16 @@ The test result matches cross-validation (0.784 vs 0.788), so model selection di
 
 **Assumption:** missing a default costs five times as much as reviewing a customer who would have paid. The threshold minimises that expected cost on cross-validation predictions, not on the test set.
 
-| At threshold 0.16 | LightGBM | Analyst rule | Review nobody |
-|---|---:|---:|---:|
-| Customers flagged | 45.8 % | 22.1 % | 0 % |
-| Defaulters caught | 76.2 % | 49.7 % | 0 % |
-| Flagged customers who default | 36.8 % | 49.8 % | – |
-| Cost per customer | **0.553** | 0.667 | 1.106 |
+| At threshold 0.16 | LightGBM | Analyst rule | Review everyone | Review nobody |
+|---|---:|---:|---:|---:|
+| Customers flagged | 45.8 % | 22.1 % | 100 % | 0 % |
+| Defaulters caught | 76.2 % | 49.7 % | 100 % | 0 % |
+| Flagged customers who default | 36.8 % | 49.8 % | 22.1 % | – |
+| Cost per customer | **0.553** | 0.667 | 0.779 | 1.106 |
 
-The model's cost is 17 % below the analyst rule and half of doing nothing.
+The model's cost is 17 % below the analyst rule, 29 % below reviewing everyone and half of reviewing nobody.
 
-For well-calibrated probabilities, the best threshold is 1 / (1 + 5) ≈ 0.17, and the search found 0.16, another sign the probabilities can be trusted. With a different cost ratio, the threshold moves; see `docs/cost.png`.
+For well-calibrated probabilities, the best threshold is 1 / (1 + 5) ≈ 0.17, and the search found 0.16, another sign the probabilities can be trusted. With a cost ratio of r, the best threshold is about 1 / (1 + r). `docs/cost.png` shows the cost at every threshold for the 5:1 ratio.
 
 ## Performance across groups (test set)
 
@@ -75,7 +76,7 @@ The model is equally well calibrated for men and women, and catches a similar sh
 ## Known weaknesses
 
 - **Large credit lines are under-predicted.** In the highest-limit quarter the model predicts 14.5 % default against 17.0 % observed, and catches only 60 % of defaulters, against 90 % in the lowest quarter. These are the most expensive misses: the model catches 76 % of defaulters but only 72 % of the defaulted balance. A cost function weighted by balance, or a separate threshold for large limits, would address this.
-- **High-school customers** are ranked less well (AUC 0.738 vs 0.79 for graduates).
+- **High-school customers** are ranked less well (AUC 0.738 vs 0.796 for graduate school).
 - **Very small groups** (education "other", 82 customers; marital status "other", 75) have too few cases to judge.
 - **Many customers flagged.** At a 5:1 cost ratio the model flags 46 % of customers. This only makes sense if the review is cheap, like an automated reminder. If a review means a phone call, the cost ratio and threshold must be set again.
 

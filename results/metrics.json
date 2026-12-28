@@ -54,6 +54,9 @@
     },
     "review nobody": {
       "cost_per_customer": 1.1058333333333334
+    },
+    "review everyone": {
+      "cost_per_customer": 0.7788333333333333
     }
   },
   "calibration": [

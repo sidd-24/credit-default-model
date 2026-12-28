@@ -189,6 +189,7 @@ def main(quick: bool = False):
         "logistic regression": metrics.summary(y_test, lr.predict_proba(X_test)[:, 1], metrics.best_threshold(y_train, oof["logistic regression"])),
         "analyst rule": metrics.summary(y_test, p_rule, rule_threshold),
         "review nobody": {"cost_per_customer": float(metrics.FN_COST * y_test.mean())},
+        "review everyone": {"cost_per_customer": float(metrics.FP_COST * (1 - y_test.mean()))},
     }
     # share of the defaulted balance (last statement) that the review list would have caught
     test_results[chosen]["balance_recall"] = metrics.balance_recall(y_test, p_test, threshold, test["bill_1"])

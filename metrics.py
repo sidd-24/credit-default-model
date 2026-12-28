@@ -3,8 +3,8 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score, brier_score_loss, log_loss, roc_auc_score
 
-# A missed default (approved, then defaults) costs five times as much as reviewing a customer
-# who would have paid anyway. The ratio is an assumption; see the threshold plot for others.
+# A missed default costs five times as much as reviewing a customer who would have paid anyway.
+# The ratio is an assumption. For calibrated probabilities the best threshold is 1 / (1 + ratio).
 FN_COST = 5.0
 FP_COST = 1.0
 THRESHOLDS = np.round(np.arange(0.02, 0.99, 0.01), 2)
